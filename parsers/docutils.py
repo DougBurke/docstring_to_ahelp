@@ -3276,6 +3276,11 @@ def convert_docutils(name: str,
     all that is changed is the top element; there is no attempt to
     take advantage of the extra features that the cxcdocumentationpage
     DTD affords.
+
+    Some small affordances are made for specialized models: for
+    CIAO 4.19 these are xilconv, slimbh, kyconv, and kyrline as
+    we do not provide the data files for these models by default.
+
     """
 
     if dtd not in ['ahelp', 'sxml']:
@@ -3362,6 +3367,30 @@ def convert_docutils(name: str,
     if notes2 is not None:
         msg = "multiple NOTES sections"
         dbg(msg, info='ERROR')
+
+    # Special case the notes section for the xilconv, slimbh, kycnov,
+    # and kyrline models. Note all of these have notes.
+    #
+    # This logic could be in find_notes but it's getting messy
+    # so handle it separately for noe.
+    #
+    if name in ["xsxilconv", "xsslimbh", "xskyconv", "xskyrline"]:
+        if notes is None:
+            notes = ElementTree.Element("ADESC", {'title': 'Notes'})
+
+        ptitle = 'Model data files not included in the default ' + \
+            f'{CIAOVER} installation'
+        para = ElementTree.SubElement(notes, "PARA",
+                                      {'title': ptitle})
+        para.text = 'The data files needed to use the ' + \
+            f'{name} model are not included in the default ' + \
+            'CIAO installation. Please see the '
+
+        href = ElementTree.SubElement(para, "HREF")
+        href.text = 'CIAO download page'
+        href.set("link", "https://cxc.cfa.harvard.edu/ciao/download/")
+
+        href.tail = ' for information on how to download these files.'
 
     refs, nodes = find_references(nodes)
     examples, nodes = find_examples(nodes)
