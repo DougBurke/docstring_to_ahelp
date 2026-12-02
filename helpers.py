@@ -324,7 +324,7 @@ def list_xspec_models(outdir, dtd='ahelp'):
     add_para(desc, f'''Sherpa in CIAO 4.19 includes the "additive", "multiplicative", and "convolution"
     models of XSPEC version {xspec_version}, and are available by adding the prefix
     "xs" before the XSPEC model name (in lower case). As examples: in Sherpa the XSPEC
-    phabs model is called "xsphabs", the vapec model is "xcvapec", and the cflux model
+    phabs model is called "xsphabs", the vapec model is "xsvapec", and the cflux model
     is "xscflux".
     ''')
 
@@ -547,6 +547,19 @@ xspowerlaw.pl
         settings are now also automatically included in the dictionary
         returned by get_xsxset().''',
                  title="Changes to settings")
+
+        xtitle="The xsxilconv, xsslimbh, xskyconv, and xskyrline models"
+        xpara = ElementTree.SubElement(adesc, "PARA",
+                                      {'title': xtitle})
+        xpara.text = '''In CIAO 4.19 the data files needed to use
+        the xsxilconv, xsslimbh, xskyconv, and xskyrline models are
+        not included in the default CIAO installation. Please see the '''
+
+        xhref = ElementTree.SubElement(xpara, "HREF")
+        xhref.text = 'CIAO download page'
+        xhref.set("link", "https://cxc.cfa.harvard.edu/ciao/download/")
+
+        xhref.tail = ' for information on how to download these files.'
 
     # Not yet ready
     # add_para(adesc, '''XSPEC models can now be regridded, that is, evaluated with a
